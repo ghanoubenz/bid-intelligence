@@ -1,0 +1,78 @@
+# ── Python ──────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+.eggs/
+.venv/
+venv/
+env/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.tox/
+.coverage
+coverage/
+htmlcov/
+
+# ── Node / Next.js ──────────────────────────────────────────────────
+node_modules/
+.next/
+out/
+.turbo/
+.cache/
+frontend/.next/
+frontend/node_modules/
+frontend/out/
+
+# ── Build artifacts ─────────────────────────────────────────────────
+dist/
+build/
+*.tsbuildinfo
+
+# ── Secrets / env ───────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+credentials*
+secrets*
+
+# ── Databases (local SQLite + Postgres dumps) ───────────────────────
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.dump
+*.sql.gz
+
+# ── Local user data (real client documents — NEVER commit) ──────────
+uploads/
+output/
+test-fixtures/*.pdf
+test-fixtures/*.xlsx
+test-fixtures/*.docx
+
+# ── Office lock files ───────────────────────────────────────────────
+~$*
+.~lock.*
+
+# ── IDE / editor ────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── OS ──────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Claude Code local settings (machine-specific paths) ─────────────
+.claude/settings.local.json
