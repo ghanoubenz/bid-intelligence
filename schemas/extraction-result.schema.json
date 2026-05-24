@@ -1,0 +1,15 @@
+{
+  "note": "Dummy schema for portfolio demonstration only.",
+  "type": "object",
+  "properties": {
+    "requirements": {
+      "type": "array"
+    },
+    "evidence": {
+      "type": "array"
+    },
+    "missing_fields": {
+      "type": "array"
+    }
+  }
+}
