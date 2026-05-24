@@ -223,8 +223,8 @@ Document: AGE-GTC-2024-Rev3
 All work shall comply with:
 - ADNOC Engineering Standards (latest edition)
 - International standards as specified in the RFQ
-- UAE Federal Environmental Law No. 24 of 1999
-- Abu Dhabi EAD environmental permits`,
+- local Federal Environmental Law No. 24 of 1999
+- the local authority EAD environmental permits`,
   },
   {
     page: 2,
@@ -233,7 +233,7 @@ All work shall comply with:
 4.2 HSE violation (minor): USD 1,000 per occurrence.
 4.3 HSE violation (major): USD 10,000 per occurrence.
 4.4 Failure to maintain qualified personnel: USD 2,000 per day.
-4.5 Non-compliance with environmental permits: per UAE law.
+4.5 Non-compliance with environmental permits: per local law.
 
 5. FORCE MAJEURE
 5.1 Neither party shall be liable for delays caused by:
@@ -244,12 +244,12 @@ All work shall comply with:
 6. DISPUTE RESOLUTION
 6.1 Disputes shall first be referred to senior management.
 6.2 If unresolved within 30 days, arbitration under ICC rules.
-6.3 Seat of arbitration: Abu Dhabi, UAE.
+6.3 Seat of arbitration: the local authority, local.
 6.4 Language of arbitration: English.
 
 7. GOVERNING LAW
-This contract shall be governed by the laws of the UAE
-and the Emirate of Abu Dhabi.`,
+This contract shall be governed by the laws of the local
+and the local operating authority.`,
   },
 ];
 
