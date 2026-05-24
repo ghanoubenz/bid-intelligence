@@ -1,78 +1,59 @@
-# ── Python ──────────────────────────────────────────────────────────
-__pycache__/
-*.py[cod]
-*$py.class
-*.egg-info/
-*.egg
-.eggs/
-.venv/
-venv/
-env/
-.mypy_cache/
-.ruff_cache/
-.pytest_cache/
-.tox/
-.coverage
-coverage/
-htmlcov/
-
-# ── Node / Next.js ──────────────────────────────────────────────────
-node_modules/
-.next/
-out/
-.turbo/
-.cache/
-frontend/.next/
-frontend/node_modules/
-frontend/out/
-
-# ── Build artifacts ─────────────────────────────────────────────────
-dist/
-build/
-*.tsbuildinfo
-
-# ── Secrets / env ───────────────────────────────────────────────────
 .env
+.env.local
 .env.*
 !.env.example
-*.pem
+!.env.local.example
 *.key
-id_rsa*
-credentials*
-secrets*
+*.pem
+*.csv
+*.xlsx
+*.xls
+*.pdf
+*.docx
+*.ppt
+*.pptx
 
-# ── Databases (local SQLite + Postgres dumps) ───────────────────────
-*.db
-*.db-journal
-*.db-wal
-*.db-shm
-*.sqlite
-*.sqlite3
-*.dump
-*.sql.gz
+/results/*
+/outputs/*
+/exports/*
+/generated_docs/*
+/calendar/*
+/checklists/*
+/data/private/*
+/logs/*
 
-# ── Local user data (real client documents — NEVER commit) ──────────
-uploads/
-output/
-test-fixtures/*.pdf
-test-fixtures/*.xlsx
-test-fixtures/*.docx
+!/results/.gitkeep
+!/results/README.md
+!/outputs/.gitkeep
+!/outputs/README.md
+!/outputs/sample_empty_output.md
+!/exports/.gitkeep
+!/exports/README.md
+!/generated_docs/.gitkeep
+!/generated_docs/README.md
+!/generated_docs/sample_empty_output.md
+!/calendar/.gitkeep
+!/calendar/README.md
+!/calendar/sample_empty_calendar.json
+!/checklists/.gitkeep
+!/checklists/README.md
+!/checklists/sample_empty_checklist.json
+!/data/private/.gitkeep
+!/logs/.gitkeep
 
-# ── Office lock files ───────────────────────────────────────────────
-~$*
-.~lock.*
-
-# ── IDE / editor ────────────────────────────────────────────────────
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-
-# ── OS ──────────────────────────────────────────────────────────────
+node_modules/
+dist/
+build/
+coverage/
+.next/
+out/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+*.log
 .DS_Store
-Thumbs.db
-desktop.ini
-
-# ── Claude Code local settings (machine-specific paths) ─────────────
-.claude/settings.local.json
+.idea/
+.vscode/

@@ -41,56 +41,56 @@ interface PipelinePricing {
 const DEMO_ID = "__demo__";
 
 const DEMO_PROJECT: Project = {
-  id: DEMO_ID, name: "ACME ILI Demo Project 2026",
-  client_name: "ACME Corp", project_name: null,
+  id: DEMO_ID, name: "Sample Pipeline Project",
+  client_name: "Demo Client", project_name: null,
   reference_number: "RFQ-TEN-2026-0341", status: "extracted",
   created_at: new Date().toISOString(), updated_at: new Date().toISOString(),
   document_count: 5,
 };
 
 const DEMO_DOCS: Document[] = [
-  { id:"d1", project_id:DEMO_ID, filename:"Scope of Work Rev.2.pdf",      file_type:"pdf", file_size:284320, page_count:18, status:"extracted", error_message:null, created_at:"", parsed_text:null },
-  { id:"d2", project_id:DEMO_ID, filename:"Exhibit O — PL-001.pdf",       file_type:"pdf", file_size:156800, page_count:9,  status:"extracted", error_message:null, created_at:"", parsed_text:null },
-  { id:"d3", project_id:DEMO_ID, filename:"ITT Commercial Terms.pdf",      file_type:"pdf", file_size:198400, page_count:12, status:"extracted", error_message:null, created_at:"", parsed_text:null },
-  { id:"d4", project_id:DEMO_ID, filename:"ITT — 4in GoodYear Pipeline.pdf",file_type:"pdf", file_size:142000, page_count:7, status:"extracted", error_message:null, created_at:"", parsed_text:null },
-  { id:"d5", project_id:DEMO_ID, filename:"Safety & HSE Requirements.pdf", file_type:"pdf", file_size:89000,  page_count:5,  status:"extracted", error_message:null, created_at:"", parsed_text:null },
+  { id:"d1", project_id:DEMO_ID, filename:"Demo Scope of Work.pdf",      file_type:"pdf", file_size:284320, page_count:18, status:"extracted", error_message:null, created_at:"", parsed_text:null },
+  { id:"d2", project_id:DEMO_ID, filename:"Demo Pipeline Data Sheet.pdf",       file_type:"pdf", file_size:156800, page_count:9,  status:"extracted", error_message:null, created_at:"", parsed_text:null },
+  { id:"d3", project_id:DEMO_ID, filename:"Demo Commercial Terms.pdf",      file_type:"pdf", file_size:198400, page_count:12, status:"extracted", error_message:null, created_at:"", parsed_text:null },
+  { id:"d4", project_id:DEMO_ID, filename:"Demo Secondary Pipeline Requirements.pdf",file_type:"pdf", file_size:142000, page_count:7, status:"extracted", error_message:null, created_at:"", parsed_text:null },
+  { id:"d5", project_id:DEMO_ID, filename:"Demo HSE Requirements.pdf", file_type:"pdf", file_size:89000,  page_count:5,  status:"extracted", error_message:null, created_at:"", parsed_text:null },
 ];
 
 const DEMO_ITEMS: ChecklistItem[] = [
-  { id:"t1",  section:"Technical",  field:"Pipeline PL-001 — Diameter",        value:'8" (DN 200)',                     confidence:95, status:"approved", evidence:{ doc:"Exhibit O — PL-001.pdf",   page:3, quote:"Nominal diameter: 8 inches (DN 200)" } },
-  { id:"t2",  section:"Technical",  field:"Pipeline PL-001 — Length",           value:"4.2 km",                          confidence:90, status:"approved", evidence:{ doc:"Scope of Work Rev.2.pdf",    page:5, quote:"total pipeline length of approximately 4.2 km" } },
-  { id:"t3",  section:"Technical",  field:"Pipeline PL-001 — MAOP",             value:"68 bar",                          confidence:85, status:"pending",  evidence:{ doc:"Exhibit O — PL-001.pdf",   page:4, quote:"Maximum Allowable Operating Pressure: 68 bar" } },
-  { id:"t4",  section:"Technical",  field:"Pipeline PL-001 — Product",          value:"Butadiene (C4H6)",                confidence:98, status:"approved", evidence:{ doc:"Exhibit O — PL-001.pdf",   page:2, quote:"Product: Butadiene (C4H6) — flammable gas, SEVESO site" } },
-  { id:"t5",  section:"Technical",  field:"Pipeline PL-001 — Wall Thickness",   value:"6.3 – 8.0 mm",                   confidence:80, status:"pending",  evidence:{ doc:"Exhibit O — PL-001.pdf",   page:3, quote:"Wall thickness range: 6.3 to 8.0 mm" } },
-  { id:"t6",  section:"Technical",  field:'Pipeline 4" GoodYear — Diameter',     value:'4" (DN 100)',                     confidence:95, status:"approved", evidence:{ doc:"ITT — 4in GoodYear Pipeline.pdf", page:1, quote:"Pipeline nominal bore: 4 inch (DN 100)" } },
-  { id:"t7",  section:"Technical",  field:'Pipeline 4" GoodYear — Length',       value:"1.8 km",                          confidence:88, status:"pending",  evidence:{ doc:"ITT — 4in GoodYear Pipeline.pdf", page:2, quote:"Pipeline length: 1.8 km (approx.)" } },
-  { id:"t8",  section:"Technical",  field:'Pipeline 4" GoodYear — MAOP',         value:null,                              confidence:0,  status:"missing",  evidence:null, risk:"Not found in any document. Request from client before submission." },
-  { id:"t9",  section:"Technical",  field:"Pig Traps Available",                 value:"Yes — both ends",                 confidence:92, status:"approved", evidence:{ doc:"Scope of Work Rev.2.pdf",    page:8, quote:"Permanent pig launchers and receivers are available at both ends" } },
-  { id:"t10", section:"Technical",  field:"Inspection Scope",                    value:"WP2 Cleaning + WP3 Geometry + WP4 MFL", confidence:97, status:"approved", evidence:{ doc:"Scope of Work Rev.2.pdf", page:3, quote:"Scope: WP2 pre-inspection cleaning, WP3 caliper/geometry, WP4 MFL metal-loss" } },
-  { id:"t11", section:"Technical",  field:"Inspection Date",                     value:"Q3 2026 — Week 28–32",            confidence:78, status:"pending",  evidence:{ doc:"Scope of Work Rev.2.pdf",    page:11,quote:"Inspection window: Q3 2026, subject to site availability" } },
-  { id:"t12", section:"Technical",  field:"HSE Requirements",                    value:"ATEX Zone 1 · Permit to Work · SEVESO II", confidence:94, status:"approved", evidence:{ doc:"Safety & HSE Requirements.pdf", page:2, quote:"Site classified SEVESO II. All contractors must comply with ATEX Zone 1 requirements" } },
-  { id:"t13", section:"Technical",  field:"Applicable Standards",                value:"POF 2021 · ASME B31G · API 5L",   confidence:91, status:"approved", evidence:{ doc:"Scope of Work Rev.2.pdf",    page:4, quote:"Inspection shall comply with POF 2021, ASME B31G, pipe to API 5L" } },
-  { id:"c1",  section:"Commercial", field:"Contract Currency",                   value:"EUR",                             confidence:99, status:"approved", evidence:{ doc:"ITT Commercial Terms.pdf",    page:1, quote:"All prices shall be quoted in Euros (EUR)" } },
-  { id:"c2",  section:"Commercial", field:"Payment Terms",                       value:"30 days after invoice",           confidence:82, status:"pending",  evidence:{ doc:"ITT Commercial Terms.pdf",    page:4, quote:"Payment within 30 days of receipt of a valid invoice" } },
-  { id:"c3",  section:"Commercial", field:"Payment Structure",                   value:"Lump sum per WP milestone",       confidence:90, status:"approved", evidence:{ doc:"ITT Commercial Terms.pdf",    page:3, quote:"Payments on a lump-sum basis upon completion of each Work Package milestone" } },
-  { id:"c4",  section:"Commercial", field:"Penalty / LD Rate",                   value:"0.5% per calendar day",           confidence:88, status:"pending",  evidence:{ doc:"ITT Commercial Terms.pdf",    page:6, quote:"Liquidated damages: 0.5% of total contract value per calendar day of delay" } },
+  { id:"t1",  section:"Technical",  field:"Pipeline PL-001 — Diameter",        value:'8" (DN 200)',                     confidence:95, status:"approved", evidence:{ doc:"Demo Pipeline Data Sheet.pdf",   page:3, quote:"Nominal diameter: 8 inches (DN 200)" } },
+  { id:"t2",  section:"Technical",  field:"Pipeline PL-001 — Length",           value:"4.2 km",                          confidence:90, status:"approved", evidence:{ doc:"Demo Scope of Work.pdf",    page:5, quote:"total pipeline length of approximately 4.2 km" } },
+  { id:"t3",  section:"Technical",  field:"Pipeline PL-001 — MAOP",             value:"68 bar",                          confidence:85, status:"pending",  evidence:{ doc:"Demo Pipeline Data Sheet.pdf",   page:4, quote:"Maximum Allowable Operating Pressure: 68 bar" } },
+  { id:"t4",  section:"Technical",  field:"Pipeline PL-001 — Product",          value:"Butadiene (C4H6)",                confidence:98, status:"approved", evidence:{ doc:"Demo Pipeline Data Sheet.pdf",   page:2, quote:"Product: Butadiene (C4H6) — flammable gas, SEVESO site" } },
+  { id:"t5",  section:"Technical",  field:"Pipeline PL-001 — Wall Thickness",   value:"6.3 – 8.0 mm",                   confidence:80, status:"pending",  evidence:{ doc:"Demo Pipeline Data Sheet.pdf",   page:3, quote:"Wall thickness range: 6.3 to 8.0 mm" } },
+  { id:"t6",  section:"Technical",  field:'Pipeline 4" Sample Secondary — Diameter',     value:'4" (DN 100)',                     confidence:95, status:"approved", evidence:{ doc:"Demo Secondary Pipeline Requirements.pdf", page:1, quote:"Pipeline nominal bore: 4 inch (DN 100)" } },
+  { id:"t7",  section:"Technical",  field:'Pipeline 4" Sample Secondary — Length',       value:"1.8 km",                          confidence:88, status:"pending",  evidence:{ doc:"Demo Secondary Pipeline Requirements.pdf", page:2, quote:"Pipeline length: 1.8 km (approx.)" } },
+  { id:"t8",  section:"Technical",  field:'Pipeline 4" Sample Secondary — MAOP',         value:null,                              confidence:0,  status:"missing",  evidence:null, risk:"Not found in any document. Request from client before submission." },
+  { id:"t9",  section:"Technical",  field:"Pig Traps Available",                 value:"Yes — both ends",                 confidence:92, status:"approved", evidence:{ doc:"Demo Scope of Work.pdf",    page:8, quote:"Permanent pig launchers and receivers are available at both ends" } },
+  { id:"t10", section:"Technical",  field:"Inspection Scope",                    value:"WP2 Cleaning + WP3 Geometry + WP4 MFL", confidence:97, status:"approved", evidence:{ doc:"Demo Scope of Work.pdf", page:3, quote:"Scope: WP2 pre-inspection cleaning, WP3 caliper/geometry, WP4 MFL metal-loss" } },
+  { id:"t11", section:"Technical",  field:"Inspection Date",                     value:"Q3 2026 — Week 28–32",            confidence:78, status:"pending",  evidence:{ doc:"Demo Scope of Work.pdf",    page:11,quote:"Inspection window: Q3 2026, subject to site availability" } },
+  { id:"t12", section:"Technical",  field:"HSE Requirements",                    value:"ATEX Zone 1 · Permit to Work · SEVESO II", confidence:94, status:"approved", evidence:{ doc:"Demo HSE Requirements.pdf", page:2, quote:"Site classified SEVESO II. All contractors must comply with ATEX Zone 1 requirements" } },
+  { id:"t13", section:"Technical",  field:"Applicable Standards",                value:"POF 2021 · ASME B31G · API 5L",   confidence:91, status:"approved", evidence:{ doc:"Demo Scope of Work.pdf",    page:4, quote:"Inspection shall comply with POF 2021, ASME B31G, pipe to API 5L" } },
+  { id:"c1",  section:"Commercial", field:"Contract Currency",                   value:"EUR",                             confidence:99, status:"approved", evidence:{ doc:"Demo Commercial Terms.pdf",    page:1, quote:"All prices shall be quoted in Euros (EUR)" } },
+  { id:"c2",  section:"Commercial", field:"Payment Terms",                       value:"30 days after invoice",           confidence:82, status:"pending",  evidence:{ doc:"Demo Commercial Terms.pdf",    page:4, quote:"Payment within 30 days of receipt of a valid invoice" } },
+  { id:"c3",  section:"Commercial", field:"Payment Structure",                   value:"Lump sum per WP milestone",       confidence:90, status:"approved", evidence:{ doc:"Demo Commercial Terms.pdf",    page:3, quote:"Payments on a lump-sum basis upon completion of each Work Package milestone" } },
+  { id:"c4",  section:"Commercial", field:"Penalty / LD Rate",                   value:"0.5% per calendar day",           confidence:88, status:"pending",  evidence:{ doc:"Demo Commercial Terms.pdf",    page:6, quote:"Liquidated damages: 0.5% of total contract value per calendar day of delay" } },
   { id:"c5",  section:"Commercial", field:"Penalty Cap",                         value:null,                              confidence:0,  status:"missing",  evidence:null, risk:"HIGH RISK — No cap stated. Unlimited LD exposure. Negotiate before submission." },
   { id:"c6",  section:"Commercial", field:"Stand-by / Waiting Rate",             value:null,                              confidence:0,  status:"missing",  evidence:null, risk:"Not specified. Add to bid queries or reference Day Rates Attachment 3." },
-  { id:"c7",  section:"Commercial", field:"Re-run Policy",                       value:"At contractor's cost if data failure", confidence:75, status:"pending", evidence:{ doc:"ITT Commercial Terms.pdf", page:7, quote:"Re-run at contractor's cost in case of data quality failure attributable to contractor" } },
-  { id:"c8",  section:"Commercial", field:"Bid Closing Date",                    value:"30 April 2026 — 17:00 CET",       confidence:99, status:"approved", evidence:{ doc:"ITT Commercial Terms.pdf",    page:1, quote:"Proposals must be submitted by 17:00 CET on 30 April 2026" } },
-  { id:"c9",  section:"Commercial", field:"Proposal Validity",                   value:"90 days from submission",         confidence:95, status:"approved", evidence:{ doc:"ITT Commercial Terms.pdf",    page:2, quote:"Proposals shall remain valid for 90 days from the submission deadline" } },
-  { id:"l1",  section:"Legal",      field:"Governing Law",                       value:"French Law",                      confidence:97, status:"approved", evidence:{ doc:"ITT Commercial Terms.pdf",    page:9, quote:"This agreement shall be governed by French law" } },
-  { id:"l2",  section:"Legal",      field:"Arbitration",                         value:"ICC Rules · Paris · French",      confidence:93, status:"approved", evidence:{ doc:"ITT Commercial Terms.pdf",    page:9, quote:"Disputes referred to ICC arbitration, seat Paris, language French" } },
+  { id:"c7",  section:"Commercial", field:"Re-run Policy",                       value:"At contractor's cost if data failure", confidence:75, status:"pending", evidence:{ doc:"Demo Commercial Terms.pdf", page:7, quote:"Re-run at contractor's cost in case of data quality failure attributable to contractor" } },
+  { id:"c8",  section:"Commercial", field:"Bid Closing Date",                    value:"30 April 2026 — 17:00 CET",       confidence:99, status:"approved", evidence:{ doc:"Demo Commercial Terms.pdf",    page:1, quote:"Proposals must be submitted by 17:00 CET on 30 April 2026" } },
+  { id:"c9",  section:"Commercial", field:"Proposal Validity",                   value:"90 days from submission",         confidence:95, status:"approved", evidence:{ doc:"Demo Commercial Terms.pdf",    page:2, quote:"Proposals shall remain valid for 90 days from the submission deadline" } },
+  { id:"l1",  section:"Legal",      field:"Governing Law",                       value:"Sample governing law",                      confidence:97, status:"approved", evidence:{ doc:"Demo Commercial Terms.pdf",    page:9, quote:"This agreement shall be governed by Sample language law" } },
+  { id:"l2",  section:"Legal",      field:"Arbitration",                         value:"ICC Rules · Sample arbitration seat · Sample language",      confidence:93, status:"approved", evidence:{ doc:"Demo Commercial Terms.pdf",    page:9, quote:"Disputes referred to ICC arbitration, seat Sample arbitration seat, language Sample language" } },
   { id:"l3",  section:"Legal",      field:"Contractor Liability Cap",            value:null,                              confidence:0,  status:"missing",  evidence:null, risk:"CRITICAL — No cap. Contractor standard: 100% of contract value. Must negotiate." },
-  { id:"l4",  section:"Legal",      field:"Consequential Loss Exclusion",        value:"Mutual exclusion present",        confidence:86, status:"approved", evidence:{ doc:"ITT Commercial Terms.pdf",    page:10,quote:"Neither party shall be liable for indirect or consequential losses" } },
-  { id:"l5",  section:"Legal",      field:"Warranty Period",                     value:"12 months from final report",     confidence:85, status:"pending",  evidence:{ doc:"ITT Commercial Terms.pdf",    page:7, quote:"Contractor warrants all deliverables for 12 months from the final report" } },
-  { id:"l6",  section:"Legal",      field:"Stuck Pig Responsibility",            value:"Shared — see SOW §2.1.4",         confidence:72, status:"pending",  evidence:{ doc:"Scope of Work Rev.2.pdf",    page:14,quote:"Lodged pig retrieval costs shared per section 2.1.4 contingency plan" } },
+  { id:"l4",  section:"Legal",      field:"Consequential Loss Exclusion",        value:"Mutual exclusion present",        confidence:86, status:"approved", evidence:{ doc:"Demo Commercial Terms.pdf",    page:10,quote:"Neither party shall be liable for indirect or consequential losses" } },
+  { id:"l5",  section:"Legal",      field:"Warranty Period",                     value:"12 months from final report",     confidence:85, status:"pending",  evidence:{ doc:"Demo Commercial Terms.pdf",    page:7, quote:"Contractor warrants all deliverables for 12 months from the final report" } },
+  { id:"l6",  section:"Legal",      field:"Stuck Pig Responsibility",            value:"Shared — see SOW §2.1.4",         confidence:72, status:"pending",  evidence:{ doc:"Demo Scope of Work.pdf",    page:14,quote:"Lodged pig retrieval costs shared per section 2.1.4 contingency plan" } },
   { id:"l7",  section:"Legal",      field:"Force Majeure",                       value:null,                              confidence:0,  status:"missing",  evidence:null },
 ];
 
 const DEMO_PRICING: PipelinePricing[] = [
   { name:'PL-001 (8")', wp1:"", wp2:"", wp3:"", wp4:"", wp5:"", wp6:"", includeWp5:false },
-  { name:'4" GoodYear',  wp1:"", wp2:"", wp3:"", wp4:"", wp5:"", wp6:"", includeWp5:false },
+  { name:'4" Sample Secondary',  wp1:"", wp2:"", wp3:"", wp4:"", wp5:"", wp6:"", includeWp5:false },
 ];
 
 // ─────────────────────────────────────────────────────────
@@ -501,14 +501,14 @@ function NewProjectModal({ onClose, onCreate }: {
             <label className="block text-xs font-bold text-gray-700 mb-1.5">Tender / Project Name *</label>
             <input type="text" required autoFocus value={form.name}
               onChange={e=>setForm(p=>({...p,name:e.target.value}))}
-              placeholder="e.g. ACME ILI Demo Project 2026"
+              placeholder="e.g. Sample Pipeline Project"
               className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-black focus:outline-none focus:ring-2 focus:ring-gray-100" />
           </div>
           <div>
             <label className="block text-xs font-bold text-gray-700 mb-1.5">Client Name</label>
             <input type="text" value={form.client_name}
               onChange={e=>setForm(p=>({...p,client_name:e.target.value}))}
-              placeholder="e.g. ACME Corp"
+              placeholder="e.g. Demo Client"
               className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-black focus:outline-none focus:ring-2 focus:ring-gray-100" />
           </div>
           <div>

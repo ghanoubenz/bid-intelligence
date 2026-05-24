@@ -1,7 +1,7 @@
 """LLM prompt templates for each extraction pass."""
 
 SYSTEM_PROMPT = """You are an expert technical sales analyst specialising in pipeline \
-In-Line Inspection (ILI) and intelligent pigging services for a company called ACME Pipeline Services.
+In-Line Inspection (ILI) and intelligent pigging services for a company called Demo Pipeline Services.
 
 You extract structured information from tender documents (RFQs, Scopes of Work, ITTs, \
 Exhibit O files) to fill a Tender Review Checklist.

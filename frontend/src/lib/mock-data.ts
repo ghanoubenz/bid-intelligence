@@ -69,13 +69,13 @@ const rfqPages: DocumentPage[] = [
     page: 1,
     text: `REQUEST FOR QUOTATION
 RFQ Reference: TND-2026-0042
-Client: Arabian Gulf Energy Corp.
+Client: Demo Industrial Company.
 Project: EPC for Gas Processing Unit — Phase II
 
 1. INTRODUCTION
-Arabian Gulf Energy Corp. ("the Client") invites qualified contractors
+Demo Industrial Company. ("the Client") invites qualified contractors
 to submit proposals for the Engineering, Procurement, and Construction
-of a Gas Processing Unit at the Ruwais Industrial Complex.
+of a Gas Processing Unit at the Sample Industrial Site.
 
 The scope includes design, fabrication, delivery, installation,
 pre-commissioning, and commissioning of all mechanical, electrical,
@@ -83,7 +83,7 @@ and instrumentation systems.
 
 Submission deadline: 15 May 2026, 14:00 GST
 Currency: USD
-Incoterm: DDP Ruwais Industrial Complex`,
+Incoterm: DDP Sample Industrial Site`,
   },
   {
     page: 2,
@@ -193,8 +193,8 @@ Payment for completed work plus 5% of remaining contract value.
 Termination for cause: 14 days cure period after written notice.
 
 5.6 Compliance
-Contractor shall comply with all applicable UAE federal laws
-and Abu Dhabi environmental regulations. ADNOC HSE standards
+Contractor shall comply with all applicable local laws
+and local environmental regulations. Demo Client HSE standards
 shall apply to all site activities.`,
   },
 ];
@@ -203,14 +203,14 @@ const tncPages: DocumentPage[] = [
   {
     page: 1,
     text: `GENERAL TERMS AND CONDITIONS
-Arabian Gulf Energy Corp.
+Demo Industrial Company.
 Document: AGE-GTC-2024-Rev3
 
 1. DEFINITIONS
 "Contractor" means the party engaged to perform the Work.
 "Work" means all activities, deliverables, and services.
 "NTP" means Notice to Proceed.
-"Site" means Ruwais Industrial Complex.
+"Site" means Sample Industrial Site.
 
 2. OBLIGATIONS
 2.1 The Contractor shall commence work within 14 days of NTP.
@@ -677,7 +677,7 @@ export const mockConflicts: Conflict[] = [
 export const mockProject: Project = {
   id: "proj-1",
   name: "Ruwais Gas Processing Unit — Phase II",
-  client_name: "Arabian Gulf Energy Corp.",
+  client_name: "Demo Industrial Company.",
   reference_number: "TND-2026-0042",
   status: "extracted",
   documents: mockDocuments,

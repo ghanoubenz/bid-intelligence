@@ -92,7 +92,7 @@ def build_quotation(result: ExtractionResult, project_name: str, pricing: dict |
     # ── Cover header ──────────────────────────────────────────────────────────
     title = doc.add_paragraph()
     title.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    run = title.add_run("ACME Pipeline Services")
+    run = title.add_run("Demo Pipeline Services")
     run.bold = True
     run.font.size = Pt(20)
     run.font.color.rgb = NAVY
@@ -115,7 +115,7 @@ def build_quotation(result: ExtractionResult, project_name: str, pricing: dict |
     tech = result.technical
 
     _add_info_row(ref_table, "Project / Tender Name", project_name)
-    _add_info_row(ref_table, "Client", "ACME Corp")
+    _add_info_row(ref_table, "Client", "Demo Client")
     _add_info_row(ref_table, "Date of Offer", date.today().strftime("%d %B %Y"))
     _add_info_row(ref_table, "Currency", comm.currency or "EUR")
     _add_info_row(ref_table, "Bid Closing Date", comm.bid_closing_date or "—")
@@ -345,7 +345,7 @@ def build_quotation(result: ExtractionResult, project_name: str, pricing: dict |
     _add_heading(doc, "6. Authorisation")
 
     sig = doc.add_paragraph(
-        "This offer has been prepared by ACME Pipeline Services and is subject to final review "
+        "This offer has been prepared by Demo Pipeline Services and is subject to final review "
         "and sign-off by the Commercial Director before submission."
     )
     sig.runs[0].font.size = Pt(9)
